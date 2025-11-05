@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #00ff41;
+  --accent: #00ff41;
+  --accent-light: #00ff88;
+  --highlight: #00ffff;
+  --text-primary: #00ff41;
+  --text-secondary: #00ff88;
+  --glass-bg: rgba(0, 20, 0, 0.85);
+  --glass-border: rgba(0, 255, 65, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--foreground);
+  background: #000000;
+  font-family: 'JetBrains Mono', 'Share Tech Mono', 'Courier New', monospace;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Scanline effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 65, 0.03) 0px,
+    transparent 1px,
+    transparent 2px,
+    rgba(0, 255, 65, 0.03) 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(10px);
+  }
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0%, 100% {
+    text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+  }
+  20% {
+    text-shadow: -2px 0 5px #ff00ff, 2px 0 5px #00ffff;
+  }
+  40% {
+    text-shadow: 2px 0 5px #ff00ff, -2px 0 5px #00ffff;
+  }
+  60% {
+    text-shadow: -2px 0 5px #00ff41, 2px 0 5px #00ff41;
+  }
+  80% {
+    text-shadow: 2px 0 5px #ff00ff, -2px 0 5px #00ffff;
+  }
+}
+
+@layer base {
+  .text-balance {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  /* Hacker-style Glassmorphism Card */
+  .glass-card {
+    @apply backdrop-blur-xl rounded-sm border transition-all duration-200;
+    background: rgba(0, 20, 0, 0.85);
+    border-color: rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2),
+                0 0 20px rgba(0, 255, 65, 0.1),
+                inset 0 0 10px rgba(0, 255, 65, 0.05);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .glass-card:hover {
+    background: rgba(0, 30, 0, 0.9);
+    border-color: rgba(0, 255, 65, 0.5);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3),
+                0 0 30px rgba(0, 255, 65, 0.15),
+                inset 0 0 15px rgba(0, 255, 65, 0.1);
+  }
+
+  /* Hacker-style Panel */
+  .glass-panel {
+    @apply backdrop-blur-xl rounded-sm border transition-all duration-200;
+    background: rgba(0, 15, 0, 0.8);
+    border-color: rgba(0, 255, 65, 0.25);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.2),
+                inset 0 0 20px rgba(0, 255, 65, 0.05);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Hacker Button - Primary */
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-sm font-medium text-sm transition-all duration-200;
+    @apply bg-gradient-to-r from-[#00ff41] to-[#00ff88] text-black;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.5),
+                inset 0 0 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 255, 65, 0.8);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8),
+                inset 0 0 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+  }
+
+  /* Panel Header */
+  .panel-header {
+    @apply flex items-center justify-between pb-2 mb-3 border-b;
+    border-color: rgba(0, 255, 65, 0.3);
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold;
+    font-family: 'JetBrains Mono', monospace;
+    color: #00ff41;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+  }
+
+  /* Text Styles */
+  .text-heading {
+    @apply font-semibold;
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .text-label {
+    @apply text-xs font-medium uppercase tracking-wider;
+    color: #00ff88;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .text-body {
+    @apply text-sm leading-relaxed;
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .text-muted {
+    @apply text-xs;
+    color: #00ff88;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.7;
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply glass-card p-3 rounded-sm text-center;
+    border-color: rgba(0, 255, 65, 0.4);
+  }
+
+  .stat-label {
+    @apply text-muted mb-1.5;
+    font-size: 10px;
+  }
+
+  .stat-value {
+    @apply text-lg font-semibold;
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+  }
+
+  /* Custom Scrollbar - Hacker Style with Smooth Scrolling */
+  .custom-scrollbar {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+    overscroll-behavior: contain;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 20, 0, 0.5);
+    border: 1px solid rgba(0, 255, 65, 0.2);
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ff41, #00ff88);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+    border-radius: 3px;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00ff88, #00ffff);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+  }
+  
+  /* Firefox scrollbar */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 255, 65, 0.8) rgba(0, 20, 0, 0.5);
+  }
+  
+  /* Custom Range Slider - Hacker Style */
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #00ff41, #00ff88);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.6),
+                inset 0 0 5px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 255, 65, 0.8);
+    transition: all 0.2s ease;
+  }
+  
+  .slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.9);
+  }
+  
+  .slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #00ff41, #00ff88);
+    cursor: pointer;
+    border: 1px solid rgba(0, 255, 65, 0.8);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
+    transition: all 0.2s ease;
+  }
+  
+  .slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.9);
+  }
+
+  /* 3D Map Tooltip Styles */
+  .tooltip-wrapper {
+    pointer-events: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+
+  .tooltip-container {
+    animation: tooltipFadeIn 0.2s ease-in-out;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @keyframes tooltipFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Terminal-style input */
+  input[type="text"],
+  input[type="range"],
+  select {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Glitch effect class */
+  .glitch-effect {
+    animation: glitch 3s infinite;
+  }
+}
