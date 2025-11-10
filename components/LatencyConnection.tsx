@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
-import { Vector3, CatmullRomCurve3, BufferGeometry, LineBasicMaterial } from 'three'
+import { Vector3, CatmullRomCurve3, BufferGeometry, LineBasicMaterial, Line } from 'three'
 import { Location } from '@/types'
 
 interface LatencyConnectionProps {
@@ -69,8 +69,12 @@ export default function LatencyConnection({ from, to, latency }: LatencyConnecti
     })
   }, [color, latency])
   
-  // Use React Three Fiber's declarative API instead of primitive
+  const line = useMemo(() => {
+    return new Line(geometry, material)
+  }, [geometry, material])
+  
+  // Use React Three Fiber's primitive to render Three.js Line object
   return (
-    <line geometry={geometry} material={material} />
+    <primitive object={line} />
   )
 }
